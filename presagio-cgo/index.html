@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Presagio — Red de Inteligencia COG | Gears of War</title>
+  <style>
+    :root {
+      --bg-dark: #0b0b0c;
+      --bg-panel: #161619;
+      --crimson: #b71c1c;
+      --crimson-bright: #e53935;
+      --steel: #9e9e9e;
+      --text: #eceff1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(180deg, #240606 0%, var(--bg-dark) 100%);
+      border-bottom: 3px solid var(--crimson);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .omen-badge {
+      display: inline-block;
+      border: 2px solid var(--crimson-bright);
+      color: var(--crimson-bright);
+      padding: 4px 14px;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(229, 57, 53, 0.5);
+    }
+
+    header p {
+      color: var(--steel);
+      max-width: 700px;
+      margin: 10px auto 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid #2c2c31;
+      border-left: 4px solid var(--crimson);
+      padding: 24px;
+      border-radius: 4px;
+    }
+
+    .card h2 {
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    .lore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .lore-item {
+      background: #101013;
+      padding: 16px;
+      border: 1px solid #26262a;
+    }
+
+    .lore-item h3 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .lore-item p {
+      color: var(--steel);
+      font-size: 0.92rem;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0e0e11;
+      border: 1px solid #3a3a40;
+      color: var(--text);
+      padding: 12px;
+      font-size: 0.95rem;
+      border-radius: 3px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson-bright);
+    }
+
+    button.btn-submit {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button.btn-submit:hover {
+      background: var(--crimson-bright);
+    }
+
+    .reporte-item {
+      background: #101013;
+      border: 1px solid #29292e;
+      border-left: 4px solid var(--crimson-bright);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .reporte-meta {
+      font-size: 0.85rem;
+      color: var(--steel);
+      margin-bottom: 6px;
+    }
+
+    .reporte-meta strong {
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .btn-respeto {
+      background: #1d1d22;
+      color: var(--text);
+      border: 1px solid var(--crimson);
+      padding: 8px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+
+    .btn-respeto:hover {
+      background: var(--crimson);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--steel);
+      font-size: 0.85rem;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="omen-badge">Coalición de Gobiernos Ordenados</div>
+    <h1>El Presagio Carmesí</h1>
+    <p>Archivo táctico del emblema de Sera y terminal de transmisiones activas para los pelotones en el frente.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>¿Qué significa el Presagio?</h2>
+      <p>
+        El <strong>Presagio (Crimson Omen)</strong> es el icono central del universo <em>Gears of War</em>: un cráneo enmarcado dentro de un engranaje de ocho dientes que representa el sacrificio de los soldados de la CGO y el peligro mortal en combate.
+      </p>
+      <div class="lore-grid">
+        <div class="lore-item">
+          <h3>Indicador Vital</h3>
+          <p>En combate, su aparición en pantalla advierte daño crítico: cuanto más nítido se vuelve el cráneo, más cerca está la caída del Gear.</p>
+        </div>
+        <div class="lore-item">
+          <h3>Herencia de Sera</h3>
+          <p>El engranaje simboliza la maquinaria industrial y militar de la Coalición que sostuvo la defensa desde el Día de la Emergencia.</p>
+        </div>
+        <div class="lore-item">
+          <h3>Marcas de Campo</h3>
+          <p>Pintado en muros en ruinas para señalar depósitos ocultos de munición, armas pesadas y placas CGO de caídos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Terminal de Reportes COG (Microservicio en Nube)</h2>
+      <form id="form-cog">
+        <input type="text" id="gamertag" placeholder="Tu Gamertag (ej. MarcusFenix)" required />
+        <select id="escuadron">
+          <option value="Pelotón Delta">Pelotón Delta</option>
+          <option value="Guardia Ónice">Guardia Ónice</option>
+          <option value="Pelotón Alfa">Pelotón Alfa</option>
+          <option value="Escuadrón Kilo">Escuadrón Kilo</option>
+          <option value="Horda Locust">Horda Locust</option>
+        </select>
+        <textarea id="mensaje" rows="3" placeholder="Escribe tu reporte de batalla o mensaje en honor a los caídos..." required></textarea>
+        <button type="submit" class="btn-submit">Transmitir Reporte al Presagio</button>
+      </form>
+
+      <div id="lista-reportes">Conectando con la red satélite de la CGO...</div>
+    </section>
+  </main>
+
+  <footer>
+    Presagio CGO — Conectado a Cloudflare Workers + Neon PostgreSQL
+  </footer>
+
+  <script>
+    const API_URL = 'https://microservicio-presagio.mxjalisco5.workers.dev/api/reportes';
+    const lista = document.getElementById('lista-reportes');
+    const form = document.getElementById('form-cog');
+
+    async function cargarReportes() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('Error en servidor');
+        const reportes = await res.json();
+
+        if (reportes.length === 0) {
+          lista.innerHTML = '<p style="color:#9e9e9e;">No hay transmisiones registradas aún. Sé el primero en reportarte.</p>';
+          return;
+        }
+
+        lista.innerHTML = reportes.map(r => `
+          <div class="reporte-item">
+            <div>
+              <div class="reporte-meta">
+                <strong>${r.gamertag}</strong> &bull; <span>${r.escuadron}</span>
+              </div>
+              <p>${r.mensaje}</p>
+            </div>
+            <button class="btn-respeto" onclick="darRespeto(${r.id})">
+              Presagio (${r.respetos})
+            </button>
+          </div>
+        `).join('');
+      } catch (error) {
+        lista.innerHTML = '<p style="color:#e53935;">Error de enlace con la red COG. Verifica tu conexión.</p>';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const boton = form.querySelector('button');
+      boton.disabled = true;
+      boton.textContent = 'Transmitiendo...';
+
+      const payload = {
+        gamertag: document.getElementById('gamertag').value,
+        escuadron: document.getElementById('escuadron').value,
+        mensaje: document.getElementById('mensaje').value
+      };
+
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        form.reset();
+        await cargarReportes();
+      } finally {
+        boton.disabled = false;
+        boton.textContent = 'Transmitir Reporte al Presagio';
+      }
+    });
+
+    async function darRespeto(id) {
+      await fetch(`${API_URL}/${id}/respetos`, { method: 'PATCH' });
+      await cargarReportes();
+    }
+
+    cargarReportes();
+  </script>
+</body>
+</html>
+
