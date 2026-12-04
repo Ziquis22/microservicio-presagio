@@ -3,7 +3,8 @@ import { neon } from '@neondatabase/serverless';
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Max-Age': '86400',
 };
 
 function jsonResponse(data, status = 200) {
@@ -18,16 +19,17 @@ function jsonResponse(data, status = 200) {
 
 export default {
   async fetch(request, env) {
-    // Responder al preflight CORS del navegador
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders,
+      });
     }
 
     const url = new URL(request.url);
     const sql = neon(env.DATABASE_URL);
 
     try {
-      // Ruta raíz de estado
       if (url.pathname === '/' && request.method === 'GET') {
         return jsonResponse({
           servicio: 'Microservicio Presagio COG (Cloudflare)',
@@ -35,7 +37,6 @@ export default {
         });
       }
 
-      // 1. GET: Obtener todos los reportes del muro COG
       if (url.pathname === '/api/reportes' && request.method === 'GET') {
         const rows = await sql`
           SELECT id, gamertag, escuadron, mensaje, respetos, creado_en
@@ -45,10 +46,9 @@ export default {
         return jsonResponse(rows, 200);
       }
 
-      // 2. POST: Registrar un nuevo reporte en el Presagio
       if (url.pathname === '/api/reportes' && request.method === 'POST') {
         const body = await request.json();
-        const { gamertag, escuadron, mensaje } = body;
+        const { gamertag, escuadron, mensaje } = body || {};
 
         if (!gamertag || !escuadron || !mensaje) {
           return jsonResponse({ error: 'Debes enviar gamertag, escuadron y mensaje' }, 400);
@@ -56,13 +56,12 @@ export default {
 
         const rows = await sql`
           INSERT INTO reportes_cog (gamertag, escuadron, mensaje)
-          VALUES (${gamertag.trim()}, ${escuadron.trim()}, ${mensaje.trim()})
+          VALUES (${String(gamertag).trim()}, ${String(escuadron).trim()}, ${String(mensaje).trim()})
           RETURNING *
         `;
         return jsonResponse(rows[0], 201);
       }
 
-      // 3. PATCH: Sumar un "Respeto" a un reporte (/api/reportes/:id/respetos)
       const matchRespeto = url.pathname.match(/^\/api\/reportes\/(\d+)\/respetos$/);
       if (matchRespeto && request.method === 'PATCH') {
         const id = Number(matchRespeto[1]);
@@ -86,4 +85,3 @@ export default {
     }
   },
 };
-
